@@ -1,0 +1,28 @@
+# conda env create -f environment.yml
+# conda activate vicinal
+name: vicinal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - pandas>=2.0
+  - pyarrow>=14
+  - rdkit>=2023.09
+  - python-xxhash
+  - pip
+  - pip:
+      # Optional: the adaptive controller. Without it the agent falls back to
+      # a built-in runner that executes the identical graph.
+      - langgraph>=0.2
+      # CDDD embeddings, required for the search/generate/agent subcommands.
+      # Install the source you use; the module needs a CDDDModel exposing
+      # seq_to_emb() and a decoder exposing emb_to_seq(). See README.
+      # - jax-cddd
+
+# Disk required for the full build (113,572,202 structures):
+#   parquet from PubChem   ~11 GB
+#   store                   8.84 GB
+#   Morgan index (1024-bit) 14.54 GB + 0.23 GB counts
+# Peak RAM stays flat: the store and index are memory-mapped and read by
+# binary search, so resident memory scales with the query, not the collection.

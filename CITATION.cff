@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "VICINAL: a VICinity-Indexed Neural Analogue Latent-space AI agent for ligand-based drug design"
+type: software
+authors: "Swapnil Chavan"
+orcid: "https://orcid.org/0000-0003-4158-4148"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: BSD-3-Clause
+repository-code: "https://github.com/swapchavan/VICINAL"
+url: "https://github.com/swapchavan/VICINAL"
+keywords:
+  - ligand-based drug design
+  - cheminformatics
+  - scaffold optimisation
+  - molecular novelty
+  - generative chemistry
+  - PubChem
